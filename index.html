@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FIRDAUR | The Golden Paradise</title>
+
+  <meta name="description" content="FIRDAUR delivers practical Python, data analysis, machine learning and computer vision solutions for businesses worldwide.">
+
+  <meta name="theme-color" content="#101722">
+
+  <style>
+    :root {
+      --dark: #101722;
+      --dark-light: #182333;
+      --gold: #d7b66a;
+      --gold-light: #ead49b;
+      --white: #ffffff;
+      --muted: #aab3c0;
+      --light-bg: #f6f5f1;
+      --text: #202b39;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      background: var(--dark);
+      border-bottom: 1px solid rgba(215,182,106,.2);
+    }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e5e8ed;
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero */
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 80% 30%, #29364a 0%, transparent 45%),
+        var(--dark);
+      color: var(--white);
+      padding: 125px 0 135px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.15;
+      max-width: 850px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #c2cad5;
+      font-size: 18px;
+      max-width: 650px;
+      margin-bottom: 38px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: background .2s;
+    }
+
+    .button:hover {
+      background: var(--gold-light);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-label {
+      color: #a17d32;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      color: #647080;
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    /* Services */
+
+    .services {
+      background: var(--light-bg);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 32px;
+      border: 1px solid #e9e5dc;
+      border-radius: 6px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .service-number {
+      color: #b28d43;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .service-card h3 {
+      color: var(--dark);
+      font-size: 21px;
+      margin: 12px 0;
+    }
+
+    .service-card p {
+      color: #687382;
+      font-size: 15px;
+    }
+
+    /* About */
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: #647080;
+      margin-bottom: 18px;
+    }
+
+    .about-panel {
+      background: var(--dark);
+      color: white;
+      padding: 40px;
+      border-radius: 6px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .about-panel h3 {
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .about-panel p {
+      color: #c4ccd6;
+    }
+
+    /* Brand meaning */
+
+    .meaning {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .meaning .section-title {
+      color: white;
+    }
+
+    .meaning .section-intro {
+      color: #c0c9d4;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .meaning-name {
+      color: var(--gold);
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: bold;
+      letter-spacing: 5px;
+      margin: 25px 0 10px;
+    }
+
+    .meaning-tagline {
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+
+    .meaning p {
+      max-width: 650px;
+      margin: 25px auto 0;
+      color: #c0c9d4;
+    }
+
+    /* Contact */
+
+    .contact {
+      background: var(--light-bg);
+      text-align: center;
+    }
+
+    .contact .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #0b111a;
+      color: #aab3c0;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        padding: 20px 0;
+      }
+
+      .nav-links {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 85px 0;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .service-grid,
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+
+      .about-content {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand">
+          FIRDAUR
+          <small>THE GOLDEN PARADISE</small>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#meaning">Our Identity</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">TECHNOLOGY · INTELLIGENCE · EXCELLENCE</div>
+
+        <h1>
+          Turning Data Into
+          <span>Intelligence.</span>
+        </h1>
+
+        <p>
+          Practical Python, Data Analysis and Machine Learning
+          solutions for businesses worldwide.
+        </p>
+
+        <a href="#services" class="button">
+          Explore Our Services
+        </a>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+
+        <div class="section-label">WHAT WE DO</div>
+        <h2 class="section-title">Our Services</h2>
+
+        <p class="section-intro">
+          Technical solutions designed to transform data,
+          improve workflows and support informed decisions.
+        </p>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-number">01 / DATA</div>
+            <h3>Data Analysis</h3>
+            <p>
+              Data cleaning, exploratory analysis,
+              statistical analysis and meaningful reporting.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">02 / DEVELOPMENT</div>
+            <h3>Python Solutions</h3>
+            <p>
+              Python scripting, data processing and
+              automation of repetitive technical tasks.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">03 / INTELLIGENCE</div>
+            <h3>Machine Learning</h3>
+            <p>
+              Machine learning model development,
+              evaluation and performance analysis.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">04 / VISION</div>
+            <h3>Deep Learning & Computer Vision</h3>
+            <p>
+              Deep learning solutions, PyTorch development
+              and computer vision applications.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+
+        <div class="about-content">
+
+          <div class="about-text">
+            <div class="section-label">ABOUT FIRDAUR</div>
+            <h2 class="section-title">
+              Where Technical Expertise Meets Purpose
+            </h2>
+
+            <p>
+              FIRDAUR is a technology-focused brand built around
+              data science, intelligent systems and practical
+              software solutions.
+            </p>
+
+            <p>
+              Our approach combines analytical thinking,
+              scientific foundations and practical implementation
+              to address real technical challenges.
+            </p>
+          </div>
+
+          <div class="about-panel">
+            <h3>Our Approach</h3>
+            <p>
+              Clarity in analysis.<br><br>
+              Precision in implementation.<br><br>
+              Excellence in every detail.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="meaning" id="meaning">
+      <div class="container">
+
+        <div class="section-label">OUR IDENTITY</div>
+        <h2 class="section-title">The Meaning Behind FIRDAUR</h2>
+
+        <div class="meaning-name">FIRDAUR</div>
+        <div class="meaning-tagline">THE GOLDEN PARADISE</div>
+
+        <p>
+          FIRDAUR is a coined name inspired by two words:
+          <strong>Firdaus</strong>, evoking the highest paradise,
+          and <strong>Aurum</strong>, the Latin word for gold.
+        </p>
+
+        <p>
+          Together, they express an aspiration toward excellence,
+          quality, distinction and lasting value.
+        </p>
+
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+
+        <div class="section-label">LET'S CONNECT</div>
+        <h2 class="section-title">Have a Technical Challenge?</h2>
+
+        <p class="section-intro">
+          We welcome opportunities to explore practical
+          data science, Python and machine learning challenges.
+        </p>
+
+        <p>
+          FIRDAUR — THE GOLDEN PARADISE
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>FIRDAUR</strong>
+      <p>THE GOLDEN PARADISE</p>
+      <p>© 2026 FIRDAUR. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
